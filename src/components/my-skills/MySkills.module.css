@@ -1,0 +1,212 @@
+.skills {
+  padding: 6rem 2rem;
+  background-color: var(--portfolio-dark-gray);
+  color: var(--portfolio-white);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--portfolio-white);
+  text-align: left;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.skillCard {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: visible;
+  cursor: pointer;
+}
+
+.skillCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.1));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.skillCard:hover,
+.skillCardHovered {
+  transform: translateY(-8px) scale(1.05);
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.2), 0 0 0 1px rgba(59, 130, 246, 0.1);
+  z-index: 10;
+}
+
+.skillCard:hover::before,
+.skillCardHovered::before {
+  opacity: 1;
+}
+
+.skillCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.skillIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 80px;
+}
+
+.skillImage {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.skillName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--portfolio-white);
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.skillCard:hover .skillName,
+.skillCardHovered .skillName {
+  color: var(--portfolio-white);
+}
+
+.skillPopup {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px) scale(0.95);
+  width: calc(100% + 4rem);
+  max-width: 350px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+  border-radius: 16px;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(59, 130, 246, 0.2);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.skillPopup::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(30, 41, 59, 0.98);
+}
+
+.skillPopupVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.skillPopupContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skillPopupTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--portfolio-white);
+  margin: 0;
+  text-align: center;
+}
+
+.skillPopupDescription {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .skills {
+    padding: 4rem 1.5rem;
+  }
+
+  .title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .skillsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skillCard {
+    padding: 1.5rem;
+  }
+
+  .skillCard:hover,
+  .skillCardHovered {
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  .skillIcon {
+    height: 60px;
+  }
+
+  .skillPopup {
+    width: calc(100% + 2rem);
+    max-width: 280px;
+    padding: 1.25rem;
+  }
+
+  .skillPopupTitle {
+    font-size: 1.1rem;
+  }
+
+  .skillPopupDescription {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skillsGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -38,7 +38,9 @@ This repository hosts a personal portfolio website built with Docusaurus and Rea
 npm install
 ```
 
-### Local Development
+### How to Start
+
+To start the development server locally:
 
 ```bash
 npm start
@@ -46,7 +48,11 @@ npm start
 
 This command starts a local development server and opens a browser window. Most changes are reflected live without restarting the server.
 
+The application will be available at `http://localhost:3000`.
+
 ### Build
+
+To create a production build:
 
 ```bash
 npm run build
@@ -74,10 +80,10 @@ projectName: 'Docusaurus-Portfolio',
 ```
 
 3. Update component files with your personal information:
-   - `src/components/Hero/Hero.tsx` - Name and title
-   - `src/components/MySkills/MySkills.tsx` - Skills and proficiency levels
-   - `src/components/Projects/Projects.tsx` - Project details and links
-   - `src/components/Contact/Contact.tsx` - Contact information
+   - `src/components/Hero/index.tsx` - Name and title
+   - `src/components/my-skills/index.tsx` - Skills and icons
+   - `src/components/Projects/index.tsx` - Project details and links
+   - `src/components/Contact/index.tsx` - Contact information
 
 ### Customization
 
@@ -85,11 +91,12 @@ All portfolio components are located in `src/components/` and use CSS Modules fo
 
 - `Header/` - Navigation header component
 - `Hero/` - Hero section with introduction
-- `MySkills/` - Skills showcase with progress bars
+- `my-skills/` - Skills showcase with icon cards
 - `Projects/` - Featured projects display
 - `Contact/` - Contact form and information
+- `Footer/` - Footer with scroll-to-top and copyright information
 
-Each component has its own `.module.css` file for modular, scoped styling.
+Each component has its own `.module.css` file for modular, scoped styling. All components are stored in their own folders within `src/components/`, with the component file named `index.tsx`.
 
 ### Deployment
 
@@ -120,11 +127,12 @@ GIT_USER=YOUR_USERNAME npm run deploy
 ├── docs/                    # Documentation pages
 ├── src/
 │   ├── components/          # React portfolio components
-│   │   ├── Header/
-│   │   ├── Hero/
-│   │   ├── MySkills/
-│   │   ├── Projects/
-│   │   └── Contact/
+│   │   ├── Header/          # Header component (index.tsx)
+│   │   ├── Hero/            # Hero component (index.tsx)
+│   │   ├── my-skills/       # Skills component (index.tsx)
+│   │   ├── Projects/       # Projects component (index.tsx)
+│   │   ├── Contact/         # Contact component (index.tsx)
+│   │   └── Footer/          # Footer component (index.tsx)
 │   ├── css/
 │   │   └── custom.css       # Global styles
 │   └── pages/
@@ -150,7 +158,11 @@ Introduction section displaying name, title, description, and call-to-action but
 
 ### MySkills
 
-Skills showcase organized by category (Frontend, Backend, DevOps, Cloud, etc.) with visual progress indicators.
+Skills showcase with icon-based cards displaying various technologies and tools.
+
+### Footer
+
+Footer component with scroll-to-top functionality, copyright information, and legal notice link.
 
 ### Projects
 

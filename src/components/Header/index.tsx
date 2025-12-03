@@ -16,13 +16,13 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
         </div>
         <ul className={styles.navList}>
           <li className={styles.navItem}>
-            <a href="/" className={styles.navLink}>Home</a>
+            <a href="#about" className={styles.navLink}>About me</a>
           </li>
           <li className={styles.navItem}>
-            <a href="/docs/intro" className={styles.navLink}>Projects</a>
+            <a href="#skills" className={styles.navLink}>My skills</a>
           </li>
           <li className={styles.navItem}>
-            <a href="/blog" className={styles.navLink}>Blog</a>
+            <a href="#projects" className={styles.navLink}>My projects</a>
           </li>
           <li className={styles.navItem}>
             <a href="#contact" className={styles.navLink}>Contact</a>
