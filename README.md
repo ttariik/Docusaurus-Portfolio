@@ -79,10 +79,15 @@ organizationName: 'YOUR_USERNAME',
 projectName: 'Docusaurus-Portfolio',
 ```
 
-3. Update component files with your personal information:
+3. Set environment variables for documentation URLs (optional):
+   ```bash
+   export DOCUMENTATION_BASE_URL="http://YOUR_SERVER:PORT/docs/projects"
+   ```
+
+4. Update component files with your personal information:
    - `src/components/Hero/index.tsx` - Name and title
    - `src/components/my-skills/index.tsx` - Skills and icons
-   - `src/components/Projects/index.tsx` - Project details and links
+   - `src/components/Projects/index.tsx` - Project details and links (documentation URLs use `DOCUMENTATION_BASE_URL` env variable)
    - `src/components/Contact/index.tsx` - Contact information
 
 ### Customization
@@ -117,6 +122,65 @@ Or without SSH:
 
 ```bash
 GIT_USER=YOUR_USERNAME npm run deploy
+```
+
+#### NGINX Deployment
+
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Copy the `build` directory to your server:
+```bash
+scp -r build/* user@your-server:/var/www/html/
+```
+
+3. Configure NGINX (example `/etc/nginx/sites-available/portfolio`):
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /var/www/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+4. Enable the site and restart NGINX:
+```bash
+sudo ln -s /etc/nginx/sites-available/portfolio /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl restart nginx
+```
+
+#### Custom Server Deployment
+
+For deployment on a custom server (e.g., Cloud VM):
+
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Serve the build directory:
+```bash
+npm run serve -- --port 8119
+```
+
+Or use the provided script:
+```bash
+npm run serve:8119
+```
+
+3. Set environment variables if needed:
+```bash
+export DOCUMENTATION_BASE_URL="http://YOUR_SERVER:PORT/docs/projects"
+npm run build
+npm run serve:8119
 ```
 
 ## Project Structure

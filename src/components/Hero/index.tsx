@@ -20,7 +20,9 @@ const Hero: React.FC<HeroProps> = ({ className }) => {
             modern web development.
             </p>
             <a href="#contact" className={styles.ctaButton}>
-              Contact me
+              <span className={styles.buttonText}>Contact me</span>
+              <span className={styles.buttonArrow}>→</span>
+              <span className={styles.buttonRipple}></span>
             </a>
           </div>
           <div className={styles.imageContent}>

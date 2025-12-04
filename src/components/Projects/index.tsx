@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './Projects.module.css';
 
 interface Project {
@@ -7,6 +8,7 @@ interface Project {
   technologies: string[];
   description: string;
   docUrl?: string;
+  documentationUrl?: string;
   githubUrl?: string;
   imageUrl?: string;
 }
@@ -17,6 +19,8 @@ interface ProjectsProps {
 
 const Projects: React.FC<ProjectsProps> = ({ className }) => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const { siteConfig } = useDocusaurusContext();
+  const documentationBaseUrl = (siteConfig.customFields?.documentationBaseUrl as string) || 'https://YOUR_DOCUMENTATION_SERVER/docs/projects';
 
   const babyToolsThumbnail = useBaseUrl('/svgs/project-thumbnail/Baby-Tools-Shop.svg');
   const truckSignsThumbnail = useBaseUrl('/svgs/project-thumbnail/Truck-Signs-API.svg');
@@ -30,7 +34,8 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       technologies: ['Python', 'Shell scripting', 'Yaml'],
       description: 'Eine Sammlung von praktischen Tools und Skripten für die Automatisierung von Entwicklungsaufgaben. Enthält verschiedene Utilities für Dateiverarbeitung, Datenkonvertierung und Workflow-Optimierung.',
       docUrl: '/docs/intro',
-      githubUrl: 'https://github.com/YOUR_USERNAME',
+      documentationUrl: `${documentationBaseUrl}/baby-tools-shop`,
+      githubUrl: 'https://github.com/ttariik/Baby-Tools-Shop/tree/feature/production-enhancements',
       imageUrl: babyToolsThumbnail,
     },
     {
@@ -38,7 +43,8 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       technologies: ['Python', 'CI/CD with GitHub Actions', 'Container'],
       description: 'RESTful API für die Verwaltung von LKW-Beschilderungen. Implementiert mit modernen Best Practices für API-Design, inklusive vollständiger Dokumentation, Rate-Limiting und Containerisierung.',
       docUrl: '/docs/intro',
-      githubUrl: 'https://github.com/YOUR_USERNAME',
+      documentationUrl: `${documentationBaseUrl}/truck-signs-api`,
+      githubUrl: 'https://github.com/ttariik/truck_signs_api/tree/feature/security-and-docker-enhancements',
       imageUrl: truckSignsThumbnail,
     },
     {
@@ -46,7 +52,8 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       technologies: ['IT Security', 'Python', 'Shell scripting'],
       description: 'Sicherheitsanalyse und Penetration-Testing-Tool für die OWASP Juice Shop Anwendung. Automatisierte Vulnerability-Scans und Security-Assessment-Reports für Web-Anwendungen.',
       docUrl: '/docs/intro',
-      githubUrl: 'https://github.com/YOUR_USERNAME',
+      documentationUrl: `${documentationBaseUrl}/juice-shop-master`,
+      githubUrl: 'https://github.com/ttariik/Juice-Shop-Master',
       imageUrl: ciCdPipelineThumbnail,
     },
     {
@@ -54,7 +61,8 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       technologies: ['Yaml', 'Shell scripting', 'IT Security', 'Container'],
       description: 'Infrastructure-as-Code Projekt für die Bereitstellung von Minecraft-Servern. Automatisierte Deployment-Pipelines mit CI/CD, Container-Orchestrierung und Security-Hardening.',
       docUrl: '/docs/intro',
-      githubUrl: 'https://github.com/YOUR_USERNAME',
+      documentationUrl: `${documentationBaseUrl}/minecraft-server`,
+      githubUrl: 'https://github.com/ttariik/Minecraft-server/tree/feature/initial-setup',
       imageUrl: minecraftThumbnail,
     },
     {
@@ -62,7 +70,8 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
       technologies: ['Container', 'CI/CD with GitHub Actions', 'Shell scripting'],
       description: 'Containerisierte WordPress-Installation mit automatisiertem Deployment und Backup-Strategien. Optimiert für Performance, Sicherheit und Skalierbarkeit mit modernen DevOps-Praktiken.',
       docUrl: '/docs/intro',
-      githubUrl: 'https://github.com/YOUR_USERNAME',
+      documentationUrl: `${documentationBaseUrl}/wordpress`,
+      githubUrl: 'https://github.com/ttariik/Wordpress/tree/feature/wordpress',
       imageUrl: wordpressThumbnail,
     },
   ], [babyToolsThumbnail, truckSignsThumbnail, ciCdPipelineThumbnail, minecraftThumbnail, wordpressThumbnail]);
@@ -135,7 +144,16 @@ const Projects: React.FC<ProjectsProps> = ({ className }) => {
                   {selectedProject.description}
                 </p>
                 <div className={styles.projectLinks}>
-                  {selectedProject.docUrl && (
+                  {selectedProject.documentationUrl && (
+                    <a
+                      href={selectedProject.documentationUrl}
+                      className={styles.docButton}
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      Documentation
+                    </a>
+                  )}
+                  {selectedProject.docUrl && !selectedProject.documentationUrl && (
                     <a
                       href={selectedProject.docUrl}
                       className={styles.docButton}

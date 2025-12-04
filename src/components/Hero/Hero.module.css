@@ -56,23 +56,117 @@
 }
 
 .ctaButton {
-  padding: 1rem 2rem;
-  background-color: var(--portfolio-white);
+  padding: 1.25rem 2.5rem;
+  background: linear-gradient(135deg, var(--portfolio-white), rgba(255, 255, 255, 0.95));
   color: var(--portfolio-blue);
-  border-radius: 30px;
+  border-radius: 50px;
   text-decoration: none;
   font-weight: 600;
-  font-size: 1rem;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-  display: inline-block;
+  font-size: 1.125rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
   width: fit-content;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 0 rgba(255, 255, 255, 0.4);
+  animation: buttonFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+}
+
+@keyframes buttonFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ctaButton::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--portfolio-light-blue), var(--ifm-color-primary-light));
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+  z-index: 0;
 }
 
 .ctaButton:hover {
-  background-color: var(--ifm-color-primary-dark);
-  transform: translateY(-2px);
+  transform: translateY(-4px) scale(1.02);
   color: var(--portfolio-white);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4), 0 0 0 4px rgba(255, 255, 255, 0.1);
+}
+
+.ctaButton:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.ctaButton:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+.buttonText {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.buttonArrow {
+  position: relative;
+  z-index: 1;
+  font-size: 1.25rem;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+}
+
+.ctaButton:hover .buttonArrow {
+  transform: translateX(6px);
+}
+
+.ctaButton:hover .buttonText {
+  transform: translateX(-2px);
+}
+
+.buttonRipple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ctaButton:active .buttonRipple {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
 }
 
 .imageContent {
@@ -114,6 +208,8 @@
 
   .ctaButton {
     align-self: center;
+    padding: 1rem 2rem;
+    font-size: 1rem;
   }
 }
 

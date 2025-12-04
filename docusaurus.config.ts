@@ -57,6 +57,10 @@ const config: Config = {
       darkTheme: prismThemes.dracula,
     },
   } satisfies Preset.ThemeConfig,
+
+  customFields: {
+    documentationBaseUrl: process.env.DOCUMENTATION_BASE_URL || 'https://YOUR_DOCUMENTATION_SERVER/docs/projects',
+  },
 };
 
 export default config;
